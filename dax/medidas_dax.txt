@@ -1,0 +1,37 @@
+-- Casos totales
+Casos Totales =
+COUNTROWS ( 'Base Perú final' )
+
+-- Casos únicos por Id
+Casos Únicos =
+DISTINCTCOUNT ( 'Base Perú final'[Id] )
+
+-- Casos por Tipo de Lugar
+Casos por Tipo de Lugar =
+COUNTROWS ( 'Base Perú final' )
+
+-- Casos por Día
+Casos por Día =
+COUNTROWS ( 'Base Perú final' )
+
+-- Casos por Horario
+Casos por Horario =
+COUNTROWS ( 'Base Perú final' )
+
+-- Ranking por Tipo de Lugar
+Ranking Tipo de Lugar =
+RANKX (
+    ALL ( 'Base Perú final'[Tipo de Lugar] ),
+    [Casos Totales],
+    ,
+    DESC
+)
+
+-- Ranking por Factor de Riesgo
+Ranking Factor de Riesgo =
+RANKX (
+    ALL ( 'Base Perú final'[Factores] ),
+    [Casos Totales],
+    ,
+    DESC
+)
